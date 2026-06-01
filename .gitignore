@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+server/dist/
+client/build/
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lockfile generated locally during install
+package-lock.json

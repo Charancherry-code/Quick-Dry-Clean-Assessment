@@ -46,5 +46,18 @@ export class OrdersService {
     return ORDERS.find((o) => o.id === id);
   }
 
-  // NOTE: You will add more methods here in the implementation tasks.
+  // Returns a count of garments grouped by status across all orders.
+  // Statuses with a count of 0 are omitted, so an empty object is returned
+  // when there are no orders or no garments.
+  getGarmentStatusSummary(): { [status: string]: number } {
+    const summary: { [status: string]: number } = {};
+
+    for (const order of ORDERS) {
+      for (const garment of order.garments) {
+        summary[garment.status] = (summary[garment.status] ?? 0) + 1;
+      }
+    }
+
+    return summary;
+  }
 }
